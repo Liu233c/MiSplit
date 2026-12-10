@@ -10,7 +10,7 @@
 
 ## 界面预览
 
-| 可调切分大小 | 多宫格切分 | 自定义选区 |
+| 可调切分大小 | 自定义选区 | 多宫格切分 |
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/screenshot-1.jpg" width="240" alt="预览 1" /> | <img src="docs/screenshots/screenshot-2.jpg" width="240" alt="预览 2" /> | <img src="docs/screenshots/screenshot-3.jpg" width="240" alt="预览 3" /> |
 
