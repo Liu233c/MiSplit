@@ -10,7 +10,7 @@
 
 ## 界面预览
 
-| 首页与导图 | 切分编辑界面 | 导出与多选分享 |
+| 可调切分大小 | 多宫格切分 | 自定义选区 |
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/screenshot-1.jpg" width="240" alt="预览 1" /> | <img src="docs/screenshots/screenshot-2.jpg" width="240" alt="预览 2" /> | <img src="docs/screenshots/screenshot-3.jpg" width="240" alt="预览 3" /> |
 
