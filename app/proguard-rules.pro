@@ -1,0 +1,1 @@
+# MiSplit ProGuard rules

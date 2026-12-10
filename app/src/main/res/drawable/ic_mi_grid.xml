@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="28"
+    android:viewportHeight="28">
+    <!-- Thin-stroke 1.8dp 9-grid icon matching official Xiaomi crop tool cards -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M7.5,4.5 L20.5,4.5 A3,3 0,0,1 23.5,7.5 L23.5,20.5 A3,3 0,0,1 20.5,23.5 L7.5,23.5 A3,3 0,0,1 4.5,20.5 L4.5,7.5 A3,3 0,0,1 7.5,4.5 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.6"
+        android:pathData="M10.83,4.5 L10.83,23.5 M17.17,4.5 L17.17,23.5 M4.5,10.83 L23.5,10.83 M4.5,17.17 L23.5,17.17" />
+</vector>

@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">切图</string>
+    <string name="intent_open_label">用切图切分</string>
+    <string name="intent_share_label">切分图片</string>
+</resources>
