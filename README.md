@@ -1,4 +1,4 @@
-# MiSplit（切图）
+# MiSplit 切图
 
 一款 **HyperOS UI 风格的图片切分 Android App**，基于 Jetpack Compose 与 [Miuix](https://github.com/compose-miuix-ui/miuix) 打造，深度适配小米澎湃 OS 深色与浅色模式，支持长图横纵自由切分、宫格切图、多自由选区与原版裁切体验。
 
