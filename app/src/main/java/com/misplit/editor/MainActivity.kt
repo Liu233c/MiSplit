@@ -258,9 +258,9 @@ private fun MiSplitApp(viewModel: EditorViewModel) {
             }
         }
 
-        // Opaque square rounded Card + InfiniteProgressIndicator adapting to Light & Dark mode
+        // Fullscreen loading indicator only when loading a source image (export loading happens inside the sheet!)
         AnimatedVisibility(
-            visible = ui.isLoadingImage || ui.isExporting,
+            visible = ui.isLoadingImage || (ui.isExporting && !ui.showExportSheet),
             enter = fadeIn(MiFolme.uiSpring()),
             exit = fadeOut(MiFolme.uiSpring())
         ) {
@@ -288,9 +288,9 @@ private fun MiSplitApp(viewModel: EditorViewModel) {
             }
         }
 
-        // Native Miuix WindowBottomSheet for Export / Save / Share
+        // Export sheet opens immediately on tap and shows an in-sheet spinner while slicing
         ExportSheetDialog(
-            show = ui.showExportSheet && ui.exportedSlices.isNotEmpty(),
+            show = ui.showExportSheet,
             slices = ui.exportedSlices,
             selectedIndices = ui.selectedSliceIndices,
             isBusy = ui.isExporting,

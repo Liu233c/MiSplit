@@ -672,7 +672,15 @@ class EditorViewModel(
         val file = cachedSourceFile ?: return
         val stateSnapshot = _uiState.value.editorState
         viewModelScope.launch {
-            _uiState.update { it.copy(isExporting = true) }
+            recycleExportedSlices()
+            _uiState.update {
+                it.copy(
+                    isExporting = true,
+                    exportedSlices = emptyList(),
+                    selectedSliceIndices = emptySet(),
+                    showExportSheet = true
+                )
+            }
             try {
                 val slices = withContext(Dispatchers.Default) {
                     val (fullBitmap, _) = ImageSplitEngine.loadBitmapFromFile(
@@ -683,19 +691,18 @@ class EditorViewModel(
                     fullBitmap.recycle()
                     out
                 }
-                recycleExportedSlices()
                 _uiState.update {
                     it.copy(
                         isExporting = false,
                         exportedSlices = slices,
-                        selectedSliceIndices = slices.map { s -> s.index }.toSet(),
-                        showExportSheet = true
+                        selectedSliceIndices = slices.map { s -> s.index }.toSet()
                     )
                 }
             } catch (t: Throwable) {
                 _uiState.update {
                     it.copy(
                         isExporting = false,
+                        showExportSheet = false,
                         statusToast = "切分失败：${t.message ?: "未知错误"}"
                     )
                 }

@@ -54,6 +54,7 @@ import top.yukonga.miuix.kmp.basic.CardDefaults
 import top.yukonga.miuix.kmp.basic.Checkbox
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.basic.InfiniteProgressIndicator
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextButton
 import top.yukonga.miuix.kmp.theme.MiuixTheme
@@ -139,29 +140,31 @@ fun ExportSheetDialog(
                             .height(40.dp)
                     ) {
                         val defaultBtnColors = ButtonDefaults.textButtonColors()
-                        Box(
-                            modifier = Modifier
-                                .align(Alignment.CenterStart)
-                                .height(32.dp)
-                                .clip(RoundedCornerShape(16.dp))
-                                .background(defaultBtnColors.color)
-                                .clickable {
-                                    view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
-                                    onToggleSelectAll()
-                                }
-                                .padding(horizontal = 12.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = if (allSelected) "取消全选" else "全选",
-                                style = MiuixTheme.textStyles.footnote1,
-                                fontWeight = FontWeight.Medium,
-                                color = defaultBtnColors.textColor
-                            )
+                        if (slices.isNotEmpty()) {
+                            Box(
+                                modifier = Modifier
+                                    .align(Alignment.CenterStart)
+                                    .height(32.dp)
+                                    .clip(RoundedCornerShape(16.dp))
+                                    .background(defaultBtnColors.color)
+                                    .clickable {
+                                        view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                        onToggleSelectAll()
+                                    }
+                                    .padding(horizontal = 12.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = if (allSelected) "取消全选" else "全选",
+                                    style = MiuixTheme.textStyles.footnote1,
+                                    fontWeight = FontWeight.Medium,
+                                    color = defaultBtnColors.textColor
+                                )
+                            }
                         }
 
                         Text(
-                            text = "切分结果 (${slices.size} 张)",
+                            text = if (slices.isEmpty()) "切分结果" else "切分结果 (${slices.size} 张)",
                             style = MiuixTheme.textStyles.title4,
                             color = MiuixTheme.colorScheme.onSurface,
                             modifier = Modifier.align(Alignment.Center)
@@ -183,7 +186,11 @@ fun ExportSheetDialog(
                     }
 
                     Text(
-                        text = "已选 ${selectedIndices.size}/${slices.size} 张 · 点击缩略图可勾选指定图片",
+                        text = if (slices.isEmpty() && isBusy) {
+                            "正在生成切分图片…"
+                        } else {
+                            "已选 ${selectedIndices.size}/${slices.size} 张 · 点击缩略图可勾选指定图片"
+                        },
                         style = MiuixTheme.textStyles.footnote1,
                         color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                         modifier = Modifier
@@ -191,25 +198,36 @@ fun ExportSheetDialog(
                             .padding(top = 2.dp, bottom = 10.dp)
                     )
 
-                    val cols = if (slices.size <= 4) 2 else 3
-                    LazyVerticalGrid(
-                        columns = GridCells.Fixed(cols),
+                    Box(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(330.dp),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                        contentAlignment = Alignment.Center
                     ) {
-                        items(slices, key = { it.index }) { slice ->
-                            val isSelected = slice.index in selectedIndices
-                            SlicePreviewCard(
-                                slice = slice,
-                                selected = isSelected,
-                                onClick = {
-                                    view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
-                                    onToggleSelect(slice.index)
-                                }
+                        if (slices.isEmpty() && isBusy) {
+                            InfiniteProgressIndicator(
+                                color = MiuixTheme.colorScheme.onSurface
                             )
+                        } else {
+                            val cols = if (slices.size <= 4) 2 else 3
+                            LazyVerticalGrid(
+                                columns = GridCells.Fixed(cols),
+                                modifier = Modifier.fillMaxSize(),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                items(slices, key = { it.index }) { slice ->
+                                    val isSelected = slice.index in selectedIndices
+                                    SlicePreviewCard(
+                                        slice = slice,
+                                        selected = isSelected,
+                                        onClick = {
+                                            view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                            onToggleSelect(slice.index)
+                                        }
+                                    )
+                                }
+                            }
                         }
                     }
 
