@@ -4,6 +4,8 @@ import android.graphics.Bitmap
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.view.HapticFeedbackConstants
+import com.misplit.editor.ui.haptics.MiuiHaptics
+import com.misplit.editor.ui.haptics.performMiuiHaptic
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -400,7 +402,7 @@ fun CropSplitCanvas(
                                             val clamped = rawVal.coerceIn(minVal, maxVal)
                                             val snapped = if (abs(clamped - equalPos) < 0.012f) equalPos else clamped
                                             if (snapped == equalPos && divs[target.index] != equalPos) {
-                                                view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                                view.performMiuiHaptic(MiuiHaptics.E11_FLICK_LIGHT)
                                             }
                                             divs[target.index] = snapped
                                             liveDividers = divs
@@ -421,7 +423,7 @@ fun CropSplitCanvas(
                                             val clamped = rawVal.coerceIn(minVal, maxVal)
                                             val snapped = if (abs(clamped - eq) < 0.012f) eq else clamped
                                             if (snapped == eq && cols[target.index] != eq) {
-                                                view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                                view.performMiuiHaptic(MiuiHaptics.E11_FLICK_LIGHT)
                                             }
                                             cols[target.index] = snapped
                                             liveMatrixCols = cols
@@ -442,7 +444,7 @@ fun CropSplitCanvas(
                                             val clamped = rawVal.coerceIn(minVal, maxVal)
                                             val snapped = if (abs(clamped - eq) < 0.012f) eq else clamped
                                             if (snapped == eq && rows[target.index] != eq) {
-                                                view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                                view.performMiuiHaptic(MiuiHaptics.E11_FLICK_LIGHT)
                                             }
                                             rows[target.index] = snapped
                                             liveMatrixRows = rows

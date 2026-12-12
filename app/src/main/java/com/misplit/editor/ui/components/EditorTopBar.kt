@@ -1,6 +1,8 @@
 package com.misplit.editor.ui.components
 
 import android.view.HapticFeedbackConstants
+import com.misplit.editor.ui.haptics.MiuiHaptics
+import com.misplit.editor.ui.haptics.performMiuiHaptic
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -55,7 +57,7 @@ fun EditorTopBar(
                 IconButton(
                     modifier = Modifier.size(44.dp),
                     onClick = {
-                        view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                        view.performMiuiHaptic(MiuiHaptics.E3_TAP_LIGHT)
                         onPickAnotherImage()
                     }
                 ) {
@@ -78,7 +80,7 @@ fun EditorTopBar(
                     modifier = Modifier.size(44.dp),
                     enabled = canUndo,
                     onClick = {
-                        view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                        view.performMiuiHaptic(MiuiHaptics.E3_TAP_LIGHT)
                         onUndo()
                     }
                 ) {
@@ -96,7 +98,7 @@ fun EditorTopBar(
                     modifier = Modifier.size(44.dp),
                     enabled = canRedo,
                     onClick = {
-                        view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                        view.performMiuiHaptic(MiuiHaptics.E3_TAP_LIGHT)
                         onRedo()
                     }
                 ) {
@@ -117,7 +119,7 @@ fun EditorTopBar(
                         .pointerInput(Unit) {
                             detectTapGestures(
                                 onPress = {
-                                    view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                    view.performMiuiHaptic(MiuiHaptics.E3_TAP_LIGHT)
                                     onCompareChange(true)
                                     tryAwaitRelease()
                                     onCompareChange(false)
@@ -139,7 +141,7 @@ fun EditorTopBar(
                 TextButton(
                     text = "保存",
                     onClick = {
-                        view.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
+                        view.performMiuiHaptic(MiuiHaptics.E1_RELEASE, HapticFeedbackConstants.CONTEXT_CLICK)
                         onExport()
                     },
                     colors = ButtonDefaults.textButtonColors(

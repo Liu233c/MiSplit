@@ -1,6 +1,8 @@
 package com.misplit.editor.ui.components
 
 import android.view.HapticFeedbackConstants
+import com.misplit.editor.ui.haptics.MiuiHaptics
+import com.misplit.editor.ui.haptics.performMiuiHaptic
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -30,9 +32,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -147,7 +146,7 @@ fun EditorBottomPanel(
                         .align(Alignment.CenterStart)
                         .size(44.dp),
                     onClick = {
-                        view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                        view.performMiuiHaptic(MiuiHaptics.E6_MESH_HEAVY)
                         onMirror()
                     }
                 ) {
@@ -173,7 +172,7 @@ fun EditorBottomPanel(
                         modifier = Modifier
                             .clip(RoundedCornerShape(12.dp))
                             .clickable {
-                                view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                view.performMiuiHaptic(MiuiHaptics.E6_MESH_HEAVY)
                                 onResetAll()
                             }
                             .padding(horizontal = 16.dp, vertical = 8.dp)
@@ -185,7 +184,7 @@ fun EditorBottomPanel(
                         .align(Alignment.CenterEnd)
                         .size(44.dp),
                     onClick = {
-                        view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                        view.performMiuiHaptic(MiuiHaptics.E6_MESH_HEAVY)
                         onRotate90()
                     }
                 ) {
@@ -237,12 +236,12 @@ fun EditorBottomPanel(
                                 modifier = Modifier.size(32.dp),
                                 enabled = canDec,
                                 onClick = {
-                                    view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                    view.performMiuiHaptic(MiuiHaptics.E6_MESH_HEAVY)
                                     onSplitCountChange(state.splitCount - 1)
                                 }
                             ) {
                                 Icon(
-                                    imageVector = Icons.Rounded.Remove,
+                                    painter = painterResource(R.drawable.ic_mi_remove),
                                     contentDescription = "减少份数",
                                     tint = onBg,
                                     modifier = Modifier
@@ -263,12 +262,12 @@ fun EditorBottomPanel(
                                 modifier = Modifier.size(32.dp),
                                 enabled = canInc,
                                 onClick = {
-                                    view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                    view.performMiuiHaptic(MiuiHaptics.E6_MESH_HEAVY)
                                     onSplitCountChange(state.splitCount + 1)
                                 }
                             ) {
                                 Icon(
-                                    imageVector = Icons.Rounded.Add,
+                                    painter = painterResource(R.drawable.ic_mi_add),
                                     contentDescription = "增加份数",
                                     tint = onBg,
                                     modifier = Modifier
@@ -285,7 +284,7 @@ fun EditorBottomPanel(
                                 accentText = true,
                                 chipHeight = 36.dp,
                                 onClick = {
-                                    view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                    view.performMiuiHaptic(MiuiHaptics.E6_MESH_HEAVY)
                                     onEqualizeDividers()
                                 }
                             )
@@ -305,7 +304,7 @@ fun EditorBottomPanel(
                                 label = title,
                                 selected = state.matrixGridSize == n,
                                 onClick = {
-                                    view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                    view.performMiuiHaptic(MiuiHaptics.E6_MESH_HEAVY)
                                     onMatrixGridSizeChange(n)
                                 }
                             )
@@ -316,7 +315,7 @@ fun EditorBottomPanel(
                                 selected = true,
                                 accentText = true,
                                 onClick = {
-                                    view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                    view.performMiuiHaptic(MiuiHaptics.E6_MESH_HEAVY)
                                     onEqualizeMatrixDividers()
                                 }
                             )
@@ -340,7 +339,7 @@ fun EditorBottomPanel(
                             selected = false,
                             accentText = canAdd,
                             onClick = {
-                                view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                view.performMiuiHaptic(MiuiHaptics.E6_MESH_HEAVY)
                                 onAddFreeRegion()
                             }
                         )
@@ -349,7 +348,7 @@ fun EditorBottomPanel(
                                 label = "选区 ${idx + 1}",
                                 selected = region.id == state.activeFreeRegionId,
                                 onClick = {
-                                    view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                    view.performMiuiHaptic(MiuiHaptics.E6_MESH_HEAVY)
                                     onSelectFreeRegion(region.id)
                                 }
                             )
@@ -359,7 +358,7 @@ fun EditorBottomPanel(
                             selected = false,
                             onClick = {
                                 if (canAdd) {
-                                    view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                    view.performMiuiHaptic(MiuiHaptics.E6_MESH_HEAVY)
                                     onDuplicateFreeRegion()
                                 }
                             }
@@ -370,7 +369,7 @@ fun EditorBottomPanel(
                                 selected = false,
                                 dangerText = true,
                                 onClick = {
-                                    view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                    view.performMiuiHaptic(MiuiHaptics.E6_MESH_HEAVY)
                                     onDeleteFreeRegion()
                                 }
                             )
@@ -392,7 +391,7 @@ fun EditorBottomPanel(
                                 label = preset.label,
                                 selected = state.aspectRatio == preset,
                                 onClick = {
-                                    view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                    view.performMiuiHaptic(MiuiHaptics.E6_MESH_HEAVY)
                                     onAspectRatioSelect(preset)
                                 }
                             )
@@ -453,7 +452,7 @@ fun EditorBottomPanel(
                     liveNumber = liveNumber,
                     selected = isSelected,
                     onClick = {
-                        view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                        view.performMiuiHaptic(MiuiHaptics.E11_FLICK_LIGHT)
                         onSelectTab(tab)
                     }
                 )
@@ -521,10 +520,11 @@ private fun XiaomiStripeRuler(
                         val rounded = next.roundToInt()
                         if (rounded != lastHapticTick) {
                             lastHapticTick = rounded
-                            view.performHapticFeedback(
-                                if (rounded == 0) HapticFeedbackConstants.CONTEXT_CLICK
-                                else HapticFeedbackConstants.CLOCK_TICK
-                            )
+                            if (rounded == 0) {
+                                view.performMiuiHaptic(MiuiHaptics.E1_RELEASE, HapticFeedbackConstants.CONTEXT_CLICK)
+                            } else {
+                                view.performMiuiHaptic(MiuiHaptics.E3_TAP_LIGHT)
+                            }
                         }
                         latestOnAngleChange(next)
                     }

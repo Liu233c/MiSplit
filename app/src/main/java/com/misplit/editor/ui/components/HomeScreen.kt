@@ -1,6 +1,9 @@
 package com.misplit.editor.ui.components
 
 import android.view.HapticFeedbackConstants
+import com.misplit.editor.ui.haptics.MiuiHaptics
+import com.misplit.editor.ui.haptics.performMiuiHaptic
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -13,19 +16,15 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Crop
-import androidx.compose.material.icons.rounded.DashboardCustomize
-import androidx.compose.material.icons.rounded.GridView
-import androidx.compose.material.icons.rounded.Share
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.misplit.editor.R
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.CardDefaults
@@ -71,7 +70,7 @@ fun HomeScreen(
                     verticalArrangement = Arrangement.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.GridView,
+                        painter = painterResource(R.drawable.ic_mi_grid_view),
                         contentDescription = "切图",
                         tint = MiuixTheme.colorScheme.onPrimary,
                         modifier = Modifier.size(46.dp)
@@ -101,7 +100,7 @@ fun HomeScreen(
             TextButton(
                 text = "添加图片",
                 onClick = {
-                    view.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
+                    view.performMiuiHaptic(MiuiHaptics.E8_MESH_LIGHT, HapticFeedbackConstants.CONTEXT_CLICK)
                     onAddImageClick()
                 },
                 colors = ButtonDefaults.textButtonColorsPrimary(),
@@ -115,19 +114,19 @@ fun HomeScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 FeatureCard(
-                    icon = Icons.Rounded.Crop,
+                    iconRes = R.drawable.ic_mi_crop,
                     title = "横纵切分",
                     subtitle = "拖动调节大小",
                     modifier = Modifier.weight(1f)
                 )
                 FeatureCard(
-                    icon = Icons.Rounded.DashboardCustomize,
+                    iconRes = R.drawable.ic_mi_dashboard_customize,
                     title = "自由选区",
                     subtitle = "上限 9 选区",
                     modifier = Modifier.weight(1f)
                 )
                 FeatureCard(
-                    icon = Icons.Rounded.Share,
+                    iconRes = R.drawable.ic_mi_share,
                     title = "快捷传入",
                     subtitle = "分享 / 打开方式",
                     modifier = Modifier.weight(1f)
@@ -149,7 +148,7 @@ fun HomeScreen(
 
 @Composable
 private fun FeatureCard(
-    icon: ImageVector,
+    @DrawableRes iconRes: Int,
     title: String,
     subtitle: String,
     modifier: Modifier = Modifier
@@ -165,7 +164,7 @@ private fun FeatureCard(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Icon(
-                imageVector = icon,
+                painter = painterResource(iconRes),
                 contentDescription = null,
                 tint = MiuixTheme.colorScheme.primary,
                 modifier = Modifier.size(20.dp)

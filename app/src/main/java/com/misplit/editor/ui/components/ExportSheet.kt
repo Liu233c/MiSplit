@@ -1,6 +1,8 @@
 package com.misplit.editor.ui.components
 
 import android.view.HapticFeedbackConstants
+import com.misplit.editor.ui.haptics.MiuiHaptics
+import com.misplit.editor.ui.haptics.performMiuiHaptic
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -148,7 +150,7 @@ fun ExportSheetDialog(
                                     .clip(RoundedCornerShape(16.dp))
                                     .background(defaultBtnColors.color)
                                     .clickable {
-                                        view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                        view.performMiuiHaptic(MiuiHaptics.E8_MESH_LIGHT)
                                         onToggleSelectAll()
                                     }
                                     .padding(horizontal = 12.dp),
@@ -222,7 +224,7 @@ fun ExportSheetDialog(
                                         slice = slice,
                                         selected = isSelected,
                                         onClick = {
-                                            view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                            view.performMiuiHaptic(MiuiHaptics.E10_POPUP_LIGHT)
                                             onToggleSelect(slice.index)
                                         }
                                     )
@@ -241,7 +243,7 @@ fun ExportSheetDialog(
                         TextButton(
                             text = "分享已选",
                             onClick = {
-                                view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                view.performMiuiHaptic(MiuiHaptics.E8_MESH_LIGHT)
                                 onShareSelected()
                             },
                             enabled = selectedIndices.isNotEmpty() && !isBusy,
@@ -253,7 +255,7 @@ fun ExportSheetDialog(
                         TextButton(
                             text = "全部发送",
                             onClick = {
-                                view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                view.performMiuiHaptic(MiuiHaptics.E8_MESH_LIGHT)
                                 onShareAll()
                             },
                             enabled = slices.isNotEmpty() && !isBusy,
@@ -265,7 +267,7 @@ fun ExportSheetDialog(
                         TextButton(
                             text = "保存(${selectedIndices.size})",
                             onClick = {
-                                view.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
+                                view.performMiuiHaptic(MiuiHaptics.E8_MESH_LIGHT, HapticFeedbackConstants.CONTEXT_CLICK)
                                 onSaveSelected()
                             },
                             enabled = selectedIndices.isNotEmpty() && !isBusy,
