@@ -2465,7 +2465,19 @@
 
       function finishCanvasDrag() {
         if (!activeDrag) return;
+        const finishedType = activeDrag.type;
         const before = dragBeforeSnapshot;
+        if (finishedType === 'divider') {
+          lastCommittedDividers = state.splitDividers.slice();
+          dividerAnimState.current = state.splitDividers.slice();
+          dividerAnimState.active = false;
+        } else if (finishedType === 'matrixCol' || finishedType === 'matrixRow') {
+          lastCommittedMatrixCols = state.matrixColDividers.slice();
+          lastCommittedMatrixRows = state.matrixRowDividers.slice();
+          matrixAnimState.colsCurrent = state.matrixColDividers.slice();
+          matrixAnimState.rowsCurrent = state.matrixRowDividers.slice();
+          matrixAnimState.active = false;
+        }
         activeDrag = null;
         dragBeforeSnapshot = null;
         dragLastPos = null;
