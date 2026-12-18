@@ -5,6 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Android](https://img.shields.io/badge/Android-8.0%2B%20(API%2026%2B)-green.svg)](https://developer.android.com)
 [![UI: Miuix](https://img.shields.io/badge/UI-Miuix%20(HyperOS)-007AFF.svg)](https://compose-miuix-ui.github.io/miuix/zh_CN/)
+[![Web Demo](https://img.shields.io/badge/Web-%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-FF9500.svg)](https://liu233c.github.io/MiSplit/)
 
 ---
 
@@ -30,7 +31,8 @@
 
 ## 下载安装
 
-前往本仓库的 [Releases](https://github.com/Liu233c/MiSplit/releases) 页面下载最新 APK 安装即可（要求 Android 8.0 / API 26 及以上）。
+- **Android App**：前往本仓库的 [Releases](https://github.com/Liu233c/MiSplit/releases) 页面下载最新 APK 安装即可（要求 Android 8.0 / API 26 及以上）。
+- **Web 在线版**：无需安装，直接访问 **[https://liu233c.github.io/MiSplit/](https://liu233c.github.io/MiSplit/)** 即可在浏览器中使用（支持拖拽/粘贴导入图片、浅色/深色模式、JPG/PNG 导出及打包 ZIP 下载，所有处理均在本地浏览器完成，不上传服务器）。
 
 ---
 
